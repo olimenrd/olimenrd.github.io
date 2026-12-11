@@ -171,6 +171,27 @@ html.dark #theme-toggle .theme-sun {
 	box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.35);
 }
 
+/* Aperçu cliquable du projet de session */
+.projet-preview {
+	display: block;
+	max-width: 720px;
+	margin: 2rem 0;
+	border-bottom: none;
+}
+
+.projet-preview img {
+	display: block;
+	width: 100%;
+	border-radius: 1rem;
+	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projet-preview:hover img {
+	transform: translateY(-3px);
+	box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.35);
+}
+
 /* ===== Palette ===== */
 :root {
 	--bg: #fdfcfa;                      /* fond principal */

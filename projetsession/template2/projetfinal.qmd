@@ -1,0 +1,467 @@
+---
+title: "Sécurité de la recherche : une analyse bibliométrique du champ depuis 2022"
+subtitle: "Travail final - POL-6078 : Outils numériques en sciences sociales"
+author: "Olivier Ménard"
+date: 2026-12-11
+date-format: long
+lang: fr
+bibliography: bibliography.bib
+
+# Options globales pour le code
+code-block-border-left: true   # Bordure à gauche des blocs de code
+code-overflow: wrap             # Retour à la ligne automatique pour le code long
+
+format:
+  # Format HTML : idéal pour la consultation en ligne, avec navigation interactive
+  html:
+    toc: true                    # Table des matières cliquable
+    toc-depth: 3                 # Profondeur de la table des matières
+    number-sections: false        # Numérotation automatique des sections
+    theme: cosmo                 # Thème visuel (cosmo, flatly, journal, etc.)
+    code-fold: true              # Permet de cacher/afficher le code
+    code-tools: true             # Ajoute des outils pour manipuler le code
+    embed-resources: true        # Un seul fichier HTML, images comprises (dépôt sur Brio)
+
+  # Format PDF : excellent pour l'impression et la distribution officielle
+  pdf:
+    toc: true                    # Table des matières
+    number-sections: false        # Numérotation des sections
+    colorlinks: true             # Liens en couleur
+    geometry:                    # Marges du document
+      - margin=2.5cm
+    papersize: letter            # Format lettre (ou a4 pour format européen)
+    highlight-style: tango       # Style de coloration pour le code
+    code-block-bg: true          # Fond gris pour les blocs de code
+    keep-tex: true               # Garde le fichier .tex intermédiaire (utile pour déboguer)
+    include-in-header:           # Options LaTeX pour gérer le code long
+      text: |
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+
+  # Format DOCX : pour Microsoft Word, permet l'édition et l'annotation
+  docx:
+    toc: true
+    number-sections: false
+    highlight-style: github      # Style de coloration syntaxique
+
+---
+
+## Introduction
+
+### Revue de littérature
+
+Pendant des décennies, la science a longtemps été présentée comme le symbole de la coopération internationale [@lord_turekian07; @kaltofen_acuto18]. Dû aux nombreuses interactions entre la science et les affaires étrangères [@weiss15], l’intersection de ces deux champs est depuis 2010 présentée sous le titre de « diplomatie scientifique » [@ruffin20]. Dans cette littérature, la collaboration internationale, le pouvoir unificateur de la science ainsi que sa valeur apolitique universelle ont souvent été présentés comme ayant un potentiel clé pour faire face aux grands enjeux mondiaux ou apaiser des tensions entre États en conflit [@fedoroff09; @flink20; @gluckman_etal22].
+
+Depuis 2015 cependant, le discours sur la diplomatie scientifique (DS) est devenu plus nuancé. Au cours de cette décennie, les utilisations de la science pour faire avancer les intérêts nationaux ont été mis en évidence [@gluckman_etal22; @ruffini20]. Enfin, depuis l’invasion de l’Ukraine par la Russie, un courant « post-naïf » de la DS s’est bel et bien établi [@taster22; @Science]. Selon cette interprétation, la recherche est de plus en plus perçue en tant qu’instrument stratégique dans la politique internationale, ce qui produit de nouvelles préoccupations à l’intersection entre les activités de recherche et d’innovation d’une part, et les considérations de sécurité nationale et économique de l’autre [@ruffin20]. Cette interface se distingue sous le terme de « sécurité de la recherche » [@dimotakis]. 
+
+Pour faire face à cette réalité, les pays mettent sur pied de nouvelles politiques en matière de sécurité de la recherche (SR). Celles-ci, comme c’est le cas au Canada, établissent des « considérations de sécurité nationale dans l'élaboration, l'évaluation et le financement des partenariats de recherche », ce qui implique de délimiter des champs de recherche à risque et des institutions avec lesquels une affiliation serait jugée risquée [@gouvernementducanadaLignesDirectricesSecurite2023; @gouvernementducanadaPolitiqueRechercheTechnologies2024]. Paradoxalement, plusieurs pays qui cherchent à se protéger de la manipulation de la science poursuivent en parallèle des politiques d’attraction de talents. En proposant des visas spéciaux et des financement élevés pour des chaires de recherche ou des équipes de recherche, les pays s’engagent dans une compétition internationale dans le but d’attirer des experts de domaines au potentiel économique important, comme l’intelligence artificielle et les technologies quantiques. 
+
+Dans le cadre d’un travail de session pour le cours « ETI-7039 : Repenser la sécurité globale », présenté par Jessica Auchter, j’ai justement analysé la manière dont le Canada, les États-Unis et la Chine présentent leurs efforts en matière d’attraction de talents internationaux et dépeignent ce genre de politiques mises en œuvre dans d’autres pays. Plus particulièrement, le travail visais à comprendre le narratif employé pour justifier la pertinence de ce genre de politiques dans un contexte occidental, alors que la politique étrangère de pays comme la Chine est souvent pointée du doigt comme un enjeu de sécurité. En déconstruisant ces textes, j’ai découvert que le Canada mise beaucoup sur les thèmes de l’attraction et des retombées pour le pays. Pour les États-Unis, le discours sur la menace que représente « l’Autre » était omniprésent dans les publications officielles. Enfin, pour la Chine, la compétitivité et l’innovation étaient les approches les plus présentes (voir Figure 1, 2 et 3). 
+
+![Fréquence des thèmes du discours canadien sur l'attraction de talents et la sécurité de la recherche. Au Canada, le discours est centré sur l'attraction et les retombées.](figures/figure_1_canada.png)
+
+![Fréquence des thèmes du discours américain sur l'attraction de talents et la sécurité de la recherche. Aux États-Unis, la compétitivité domine et l'Autre est associé au risque et au détournement.](figures/figure_2_etats_unis.png)
+
+![Fréquence des thèmes du discours chinois sur l'attraction de talents et la sécurité de la recherche. En Chine, le discours construit presque exclusivement le « soi », autour de la compétitivité et de l'innovation.](figures/figure_3_chine.png)
+
+Un tableau de comparaison permet aussi de mieux percevoir certaines tendances dans les codages des thèmes discursifs des trois pays. Par exemple, on peut voir que la construction de Soi est bien plus importante pour la Chine que pour les deux autres pays, alors que ce sont les États-Unis qui présentent un discours narratif qui s’appuie le plus sur une construction discursive de l’Autre. 
+
+![Occurrences des thèmes liés à la construction du soi et de l'autre, par pays.](figures/tableau_1_totaux.png)
+
+### Question de recherche et hypothèse
+
+Cela étant dit, la littérature sur la SR est encore jeune et on commence à peine à en comprendre les contours. C’est pourquoi ce projet de session aura pour but d’en brosser un portrait d’ensemble comme @ruland_etal25 (2025) l’ont fait pour la littérature sur la DS. Dans leur analyse, plusieurs tendances clés ont été soulignées. Premièrement, la majorité des publications dans le corpus étaient écrites par des auteurs du même pays. Ensuite, même lorsque les auteurs viennent du même pays, ils sont majoritairement dispersés dans deux sous-régions. Lorsque les publications sont le fruit d’une collaboration internationale, les auteurs viennent presque à part égale de la même région ou de deux régions distinctes (ex. Europe, Amériques). Troisièmement, @ruland_etal25 (2025) mettent de l’avant l’internationalisation à travers le temps de la littérature sur la DS. Par cela, ce qu’ils veulent dire c’est que les affiliations des auteurs sont de plus en plus diverses, avec des auteurs à affiliations africaines et asiatiques se multipliant au cours des dernières années. Enfin, une dernière observation à souligner est la diversification à travers le temps des sujets d’études [@ruland_etal25]. Plusieurs autres analyses ont été faites, notamment sur les sources de financement et la centralité des pays, mais elles sont largement en dehors du cadre de ce travail. 
+
+En effet, là où l’article de @ruland_etal25 (2025) était exhaustif dans l’examen de la littérature, cette analyse bibliométrique sera plus concise. Ce travail va se concentrer sur le nombre d’affiliations d’auteurs par publications et sur la provenance de ces affiliations à travers le temps. Ici, l’intention est d’initier un examen de la provenance des auteurs qui s’intéressent à la SR. Puisque la DS et la SR peuvent être considérés comme les deux facettes d’une même chose (la relation entre la science et les affaires étrangères), il est plausible que ce soient les mêmes pays qui soient représentés dans cette littérature. On devrait donc voir les mêmes représentations régionales que dans le cas de la DS. Cependant, compte tenu des inquiétudes liées au sujet de la SR, il est attendu qu’il y ait plus de collaborations nationales et moins de collaborations internationales.
+
+### Outils utilisés
+
+Pour effectuer la revue de littérature ci-dessus, j’ai utilisé la méthode du backward snowballing, que nous avons apprise lors de la session 7 du cours. Puisque c’est un sujet sur lequel je travaille en tant qu’auxiliaire de recherche, j’avais déjà une liste de lecture sur le sujet. J’ai pu retrouver les articles en utilisant Google Scholar et l’outil de recherche Sofia, offert par la bibliothèque de l’Université Laval. De mes lectures initiales, j’ai consulté les ouvrages mentionnés en bibliographie jusqu’à avoir brossé un portrait sommaire du champ. Pour la gestion des références, j’ai utilisé Zotero. J’ai aussi l’extension Zotero Connector installée sur mon navigateur, qui me permet d’ajouter les références à ma collection Zotero dédiée à ce projet en un seul clic. 
+
+## Collecte de données
+
+Pour les données sur le discours narratif des politiques nationales en matière d’attraction de talents, je les ai moi-même créées en effectuant un codage de six documents politiques sur LibreQDA. Pour mon travail final, j’avais simplement demandé à Claude (modèle Sonnet 5.5 Moyen) de faire les graphiques à partir de mes données de codage. Cependant, pour ce travail ci, j’ai retravaillé les graphiques et le tableau dans Positron au moyen d’un code R. J’ai préparé les figures avec l’aide des modules Datacamp sur la visualisation avec différents packages R, mais j’ai eu l’aide de Claude (modèle Sonnet 5.5. Moyen) pour peaufiner le codage. Notamment, je voulais ajouter des indices à côté des barres dans les graphiques et pouvoir jouer avec leur taille et leur espacement. Pour ce qui est du tableau je n’étais pas non plus en mesure de le faire en format image, donc le codage pour la mise en forme du tableau sous forme d’image est un code tiré du même modèle de Claude. 
+
+Pour ce qui est de la deuxième partie de ce travail, j’ai d’abord effectué une recherche avancée sur la plateforme de recherche Web of Science en utilisant la requête par sujet suivante : 
+
+`("research security" OR "knowledge security" OR "trusted research"  OR "research securiti?ation" OR "securiti?ation of research"  OR "securiti?ation of science")`
+
+Cette recherche m’a permis de recenser 375 articles dans Web of Science. Par la suite, j’ai filtré les résultats par type de document, pour ne garder que les publications identifiées comme Article, Early access ou Review article. Cela a réduit le corpus à 262 textes. Enfin, j’ai filtré par année, en ne gardant que les articles publiés depuis 2022. Comme expliqué plus haut, la SR est un domaine qui a pris de l’expansion en 2022, ce qui justifie ce tri. Pour une analyse plus poussée, il aurait été possible d’élargir l’étendue du corpus, mais pour une analyse sommaire, se concentrer sur les textes de 2022 à aujourd’hui est largement suffisant. Le corpus final contenait donc 190 résultats. J’ai exporté ce corpus en Plain Text File selon une sélection sur mesure. Les paramètres sélectionnés étaient : Author(s), Title, Source, Addresses et Affiliations. Plus tard dans Positron, 2 articles ont été enlevés puisque leur date de publication était 2027. Enfin, pour l’article 14 dans le fichier final, l’affiliation a été ajoutée manuellement puisqu’elle n’était pas fournie pas Web of Science. 
+
+### Outils utilisés
+
+Les trois outils principaux utilisés pour la réalisation de cette tâche sont LibreQDA, Web of Science et Positron (mobilisant le langage R). D’abord, pour ce qui est de LibreQDA, ce logiciel a été préféré à d’autres outils propriétaires comme NVivo ou MaxQDA en vertu de son accessibilité, sa compatibilité, sa transparence et son adaptabilité. Pour le simple codage de texte que j’avais à effectuer, c’était l’outil parfait. Une fois le codage terminé, il était facile de transposer les résultats sur Positron pour faire la visualisation des données à l’aide du package R tidyverse. Puisque le langage R avait fait l’objet de plusieurs modules d’apprentissage sur Datacamp, celui-ci a été préféré à d’autres langages de programmation comme Python et Julia, qui présentent également leurs propres avantages [@zotero-item-3147]. Avec l’interface Positron, le langage R peut facilement être utilisé pour l’analyse des données tout en étant gratuit d’usage, contrairement à d’autres logiciels propriétaires comme SPSS [@zotero-item-3147]. Positron a donc été utilisé pour les analyses des deux parties de ce travail, la visualisation des résultats d’analyse de discours et pour l’analyse bibliométrique.
+
+![Comparaison de LibreQDA à d’autres logiciels populaires en sciences sociales pour l’analyse de textes. La comparaison est faite selon les critères de selection d’outils numériques du livre par [@zotero-item-3147]. Ce tableau est tiré de ma capsule d’analyse d’outil numérique.](figures/outil.png)
+
+Enfin, pour ce qui est de l’analyse bibliométrique Web of Science est le logiciel de recherche qui a été choisi. Avec, Google Scholar et Scopus, il complète le trio de moteurs de recherche d'articles scientifiques les plus utilisés. Bien entendu, il existe d’autres moteurs de recherche, ceci n’est donc aucunement une liste exhaustive, simplement quelques exemples très populaires pour la recherche en sciences sociales. D’autres outils émergents contiennent aussi des outils d’intelligence artificielle pour faciliter la recherche, mais cela ne convenait pas aux besoins de ce projet. De ces trois outils, tous des logiciels propriétaires, Google Scholar est le seul outil gratuit d’utilisation, mais ses limites pour l'exportation en masse de résultats de recherche nuisent à son potentiel pour une analyse bibliométrique. Des deux outils restants, Web of Science détenait un corpus de document plus important et plus important encore, l’abonnement est offert par l’Université Laval (Tableau comparatif des principaux outils, n.d.). 
+
+## Analyse et visualisation des données
+
+L’analyse des données présente deux résultats concrets. D’abord, la majorité des publications scientifiques sur la SR sont effectuées par des auteurs qui travaillent dans des institutions situées au même pays (Figure 4). Une plus faible proportion de collaboration ont lieu de manière bilatérale, entre deux pays, et très peu de publications sont le fruit de collaborations entre trois pays d’affiliation ou plus. 
+
+![Nombre de pays d’affiliations d’auteurs par publications. Dans ce corpus (n = 188), la grande majorité des publications sont effectuées par des auteurs collaborant au sein du même pays.](figures/graphique_1_pays_par_publication.png)
+
+Par ailleurs, l’Europe est un acteur très impliqué dans la recherche sur la SR, représentant la majorité des affiliations des auteurs (Figure 5). En 2023, les Amériques ont pris plus d’importance, mais celle-ci s’est amoindrie depuis. Sinon, l’Asie et l’Océanie sont deux régions qui sont de plus en plus représentées dans les publications sur la SR. 
+
+![Affiliations des auteurs au niveau régional à travers le temps. L’internationalisation du domaine de recherche est visible, quoique la forte présence européenne demeure stable.](figures/graphique_2_regions_par_annee.png)
+
+### Outils utilisés
+
+Tel que détaillé plus haut, l’outil utilisé pour produire les graphiques ainsi que le Tableau 1 est Positron, au moyen du langage de programmation R. Outre la visualisation qui m’étais familière à cause des modules d’apprentissage sur Datacamp, plusieurs manipulations nécessaires à l’analyse bibliométriques étaient nouvelles pour moi. L’outil Claude (modèle Sonnet 5.5. Moyen) a donc été utilisé comme appui pour la création des scripts qui vont suivre. Chaque ligne a été rigoureusement testée à de multiples reprises, retravaillée, simplifiée et annotée pour rendre le code le plus simple, reproductible et transparent possible. Les scripts utilisés pour préparer les figures et le tableau se trouvent ci-dessous. 
+
+
+**Script 1 pour l’analyse de thèmes :** 
+
+
+```r
+# Installer le package "tidyverse"
+install.packages("tidyverse")
+
+# Activation du package pour cette session
+library(tidyverse)
+
+# 1. Importation des données de l'analyse de texte (LibreQDA)
+donnees <- read_csv("/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysethemes/data/donnees_themes.txt")
+
+# 2. Filtrer les données pour le Canada
+donnees_canada <- donnees %>%
+  filter(pays == "Canada") %>%
+  mutate(
+    theme = factor(theme, levels = rev(c(
+      "Attraction", "Retombées", "Compétitivité", "Innovation", "Support",
+      "Ouverture / collaboration", "Protection",
+      "Risque pour la sécurité nationale",
+      "Pression sur l'écosystème de recherche", "Détournement"))),
+    groupe = factor(groupe, levels = c("Soi", "Autre")))
+
+# 3. Filtrer les données pour les États-Unis
+donnees_usa <- donnees %>%
+  filter(pays == "États-Unis") %>%
+  mutate(
+    theme = factor(theme, levels = rev(c(
+      "Compétitivité", "Innovation", "Ouverture / collaboration", "Attraction",
+      "Retombées", "Protection", "Support",
+      "Risque pour la sécurité nationale", "Détournement",
+      "Pression sur l'écosystème de recherche"))),
+    groupe = factor(groupe, levels = c("Soi", "Autre")))
+
+# 4. Filtrer les données pour la Chine
+donnees_chine <- donnees %>%
+  filter(pays == "Chine") %>%
+  mutate(
+    theme = factor(theme, levels = rev(c(
+      "Compétitivité", "Innovation", "Attraction", "Support", "Retombées",
+      "Ouverture / collaboration", "Protection",
+      "Pression sur l'écosystème de recherche", "Détournement",
+      "Risque pour la sécurité nationale"))),
+    groupe = factor(groupe, levels = c("Soi", "Autre")))
+
+# 5. Établir les couleurs utilisées dans les figures plus bas
+couleurs <- c("Soi" = "#257de0", "Autre" = "#ed4a2d")
+
+# 6. Figure 1 : Canada
+figure_1 <- ggplot(donnees_canada, aes(x = occurrences, y = theme, fill = groupe)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = occurrences), hjust = -0.75, size = 3) +
+  scale_fill_manual(values = couleurs) +
+  scale_x_continuous(limits = c(0, 20)) +
+  labs(x = "Nombre d'occurrences", y = "Thèmes", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.major.y = element_blank())
+
+  #Pour voir le graphique et ajuster au besoin 
+figure_1
+
+  #Pour télécharger le graphique en format png
+ggsave("/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysethemes/figures/figure_1_canada.png", figure_1, width = 8, height = 5, dpi = 300, bg = "white")
+
+# 7. Figure 2 : États-Unis
+figure_2 <- ggplot(donnees_usa, aes(x = occurrences, y = theme, fill = groupe)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = occurrences), hjust = -0.75, size = 3) +
+  scale_fill_manual(values = couleurs) +
+  scale_x_continuous(limits = c(0, 20)) +
+  labs(x = "Nombre d'occurrences", y = "Thèmes", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.major.y = element_blank())
+
+  #Pour voir le graphique et ajuster au besoin 
+figure_2
+
+  #Pour télécharger le graphique en format png
+ggsave("/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysethemes/figures/figure_2_etats_unis.png", figure_2, width = 8, height = 5, dpi = 300, bg = "white")
+
+# 8. Figure 3 : Chine
+figure_3 <- ggplot(donnees_chine, aes(x = occurrences, y = theme, fill = groupe)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = occurrences), hjust = -0.75, size = 3) +
+  scale_fill_manual(values = couleurs) +
+  scale_x_continuous(limits = c(0, 20)) +
+  labs(x = "Nombre d'occurrences", y = "Thèmes", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.major.y = element_blank())
+
+  #Pour voir le graphique et ajuster au besoin 
+figure_3
+
+  #Pour télécharger le graphique en format png
+ggsave("/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysethemes/figures/figure_3_chine.png", figure_3, width = 8, height = 5, dpi = 300, bg = "white")
+
+# 9. Tableau cummulatif de comparaison entre les pays
+tableau <- donnees %>%
+  group_by(pays) %>%
+  summarise(
+    soi   = sum(occurrences[groupe == "Soi"]),
+    autre = sum(occurrences[groupe == "Autre"])
+  ) %>%
+  mutate(
+    total     = soi + autre,
+    pct_soi   = round(soi / total * 100, 1),
+    pct_autre = round(autre / total * 100, 1))
+
+tableau <- tableau[match(c("Canada", "États-Unis", "Chine"), tableau$pays), ]
+
+print(tableau)
+
+  #Pour mettre le tableau en image et le télécharger
+install.packages("gt")
+install.packages("webshot2") #package pour exporter en image
+
+library(gt)
+library(webshot2)
+
+tableau_gt <- tableau %>%
+  gt() %>%
+  cols_label(
+    pays = "Pays", soi = "Soi", autre = "Autre", total = "Total",
+    pct_soi = "Soi (%)", pct_autre = "Autre (%)") %>%
+  fmt_number(
+    columns = c(pct_soi, pct_autre),
+    decimals = 1, dec_mark = ",", pattern = "{x} %")%>%
+  cols_width(
+    pays ~ px(180),
+    everything() ~ px(100)) %>%
+  cols_align(align = "left") %>%
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_column_labels())
+
+  # Pour voir le tableau et l'ajuster au besoin
+tableau_gt
+
+  # Pour enregistrer le tableau au format png
+gtsave(tableau_gt, "/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysethemes/tableaux/tableau_1_totaux.png")
+
+```
+
+
+**Script 2 pour l’analyse bibliométrique :**
+
+
+```r
+# Installer le package "tidyverse"
+install.packages("tidyverse")
+
+# Activation du package pour cette session
+library(tidyverse)
+
+# 1. Importation du fichier avec les données bibliométriques de Web of Science
+wos <- read_lines("/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysearticles/data/wos_articles.txt")
+
+  # Nettoyage du document pour supprimer le code du début et de la fin du fichier, qui produisent des "publications" additionnelles
+
+  # Ajout manuel de l'affiliation dans pour la 14 publication dans le document, qui n'était pas donnée par WoS (Une simple recherche Ctrl+F "C1" montrait qu'il manquait cette info)
+
+# 2. Séparer le fichier en publications - Vérifier qu'il y a bien 190 documents (vecteurs)
+publications <- str_split(
+  paste(wos, collapse = "\n"),
+  "\nER\n" # On coupe aux endroits une ligne contient seulement « ER »
+)[[1]]
+
+# 3. Extraction des années de publication
+anneespubs <- tibble(
+  publication = seq_along(publications),
+  annee = as.integer(
+    str_match(publications, regex("(?m)^PY\\s+(\\d{4})"))[, 2])) # Récupère les quatres chiffres qui suivent le début de la ligne PY qui indique l'année de publication
+
+  # Filtrer les publications pour la période voulu (Il y avait deux articles de 2027)
+anneespubs <- anneespubs %>%
+  filter(annee >= 2022, annee <= 2026)
+
+# 4. Extraction des affiliations
+affiliations <- tibble(
+  publication = seq_along(publications),
+  c1 = str_match(
+    publications,
+    regex("(?ms)^C1\\s+(.*?)(?=^[A-Z0-9]{2}\\s|\\z)") # On sélectionne tout ce qui suit C1 (affiliation) jusqu'au début d'une nouvelle ligne
+  )[, 2]
+) %>%
+  mutate(affiliation = str_split(c1, "\\n(?=\\s*\\[)")) %>%  
+  unnest(affiliation) %>% # Chaque affiliation a sa propre ligne                               
+  mutate(affiliation = str_trim(affiliation)) %>%
+  filter(affiliation != "") %>%
+  select(publication, affiliation)
+
+  # Ajouter l'année à chaque affiliation
+affiliations <- affiliations %>%
+  inner_join(anneespubs, by = "publication")
+
+# 5. Créer une liste des pays contenus dans les affiliations
+pays_connus <- c(
+  "Argentina", "Australia", "Austria", "Bahrain", "Belgium",
+  "Brazil", "Bulgaria", "Canada", "Chile", "Croatia",
+  "Czech Republic", "Denmark", "Ecuador", "Egypt", "England",
+  "Ethiopia", "Finland", "France", "Germany", "Greece", "Hungary",
+  "India", "Indonesia", "Iraq", "Ireland", "Italy", "Japan",
+  "Luxembourg", "Mexico", "Morocco", "Netherlands",
+  "New Zealand", "North Ireland", "Norway", "Oman",
+  "Pakistan", "Peoples R China", "Peru", "Poland", "Portugal",
+  "Romania", "Russia", "Scotland", "Singapore", "Slovakia",
+  "South Africa", "South Korea", "Spain", "Sweden",
+  "Switzerland", "Taiwan", "Thailand", "Turkey", "Uganda",
+  "USA", "Wales"
+)
+
+  # En utilisant la liste de pays, on demande au code de reconnaître le pays à la fin de chaque affiliation
+motif_pays <- paste0(
+  "\\b(",
+  paste(
+    pays_connus[order(nchar(pays_connus), decreasing = TRUE)],
+    collapse = "|"), ")\\.?$"
+)
+
+  # Ajoute la colonne "pays brut" dans le tableau de données "affiliations"
+affiliations <- affiliations %>%
+  mutate(
+    affiliation = str_trim(affiliation),
+    pays_brut = str_match(
+      affiliation,
+      regex(motif_pays, ignore_case = TRUE)
+    )[, 2])
+
+# 6. Uniformisation des noms de pays pour la Chine et le UK, le tout dans une nouvelle colonne
+affiliations <- affiliations %>%
+  mutate(
+    pays = case_when(
+      str_to_lower(pays_brut) == "peoples r china" ~ "China",
+      str_to_lower(pays_brut) == "usa" ~ "United States",
+      str_to_lower(pays_brut) %in%
+        c("england", "scotland", "wales", "north ireland") ~
+        "United Kingdom",
+      TRUE ~ pays_brut))
+
+# 7. Attribution des régions géographiques pour chaque pays dans une nouvelle colonne "region"
+affiliations <- affiliations %>%
+  mutate(
+    region = case_when(
+
+      pays %in% c(
+        "Egypt", "Ethiopia", "Morocco",
+        "South Africa", "Uganda"
+      ) ~ "Afrique",
+
+      pays %in% c(
+        "Argentina", "Brazil", "Canada",
+        "Chile", "Ecuador", "Mexico", "Peru", "United States"
+      ) ~ "Amériques",
+
+      pays %in% c(
+        "Bahrain", "China", "India", "Indonesia",
+        "Iraq", "Japan", "Oman", "Pakistan",
+        "Singapore", "South Korea", "Taiwan",
+        "Thailand", "Turkey"
+      ) ~ "Asie",
+
+      pays %in% c(
+        "Austria", "Belgium", "Bulgaria", "Croatia",
+        "Czech Republic", "Denmark", "Finland",
+        "France", "Germany", "Greece", "Hungary", "Ireland",
+        "Italy", "Luxembourg", "Netherlands",
+        "Norway", "Poland", "Portugal", "Romania",
+        "Russia", "Slovakia", "Spain", "Sweden",
+        "Switzerland", "United Kingdom"
+      ) ~ "Europe",
+
+      pays %in% c(
+        "Australia", "New Zealand"
+      ) ~ "Océanie",
+
+      TRUE ~ NA_character_))
+
+# 8. Graphique 1 : nombre de pays par publication
+  # Compter le nombre de pays distincts par publication et le nombre de publications pour chaque nombre de pays
+donnees_graphique1 <- affiliations %>%
+  filter(!is.na(pays)) %>%
+  distinct(publication, pays) %>%
+  count(publication, name = "nb_pays") %>%
+  count(nb_pays, name = "nb_publications")
+
+  # Créer le graphique
+graphique1 <- ggplot(donnees_graphique1,
+  aes(x = factor(nb_pays), y = nb_publications)) +
+  geom_col(width = 0.75, fill = "#257de0") +
+  geom_text(aes(label = nb_publications), vjust = -0.5, size = 3) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+  labs(x = "Nombre de pays d'affiliation par publication", y = "Nombre de publications") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank())
+
+graphique1
+
+# 9. Graphique 2 : affiliations par région et par année
+  # Compter les affiliations par année et par région
+donnees_graphique2 <- affiliations %>%
+  filter(!is.na(region), !is.na(annee)) %>%
+  count(annee, region, name = "nb_affiliations")
+
+  # Ordonner les régions
+donnees_graphique2 <- donnees_graphique2 %>%
+  mutate(
+    region = factor(
+      region,
+      levels = c("Afrique", "Amériques", "Asie", "Europe", "Océanie")),
+    annee = factor(annee))
+
+  # Couleurs des régions pour le graphique et la légende
+couleurs_regions <- c(
+  "Afrique"   = "#e8b02c",
+  "Amériques" = "#257de0",
+  "Asie"      = "#f47230",
+  "Europe"    = "#1fa187",
+  "Océanie"   = "#8a63d2"
+)
+
+  # Créer le graphique
+graphique2 <- ggplot(
+  donnees_graphique2,
+  aes(x = annee, y = nb_affiliations, fill = region)) +
+  geom_col(width = 0.75) +
+  scale_fill_manual(values = couleurs_regions) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Année de publication", y = "Nombre d'affiliations", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.major.x = element_blank(), panel.grid.minor = element_blank())
+
+graphique2
+
+# 10. Enregistrer les deux graphiques en format png
+ggsave("/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysearticles/figures/graphique_1_pays_par_publication.png", graphique1,
+       width = 8, height = 5, dpi = 300, bg = "white")
+ggsave("/Users/oli/Desktop/Université/ULaval/automne_2026/pol_6078/projetsession/analysearticles/figures/graphique_2_regions_par_annee.png", graphique2,
+       width = 8, height = 5, dpi = 300, bg = "white")
+
+```
+
+## Discussion
+
+À la lumière de cette analyse, les hypothèses annoncées en introduction s’alignent partiellement avec les résultats des analyses effectuées. Pour ce qui est du nombre d’affiliations d’auteurs par publications, celles-ci sont effectivement le fruit de collaborations infranationales plutôt que de collaborations internationales. Tel que démontré dans la Figure 4, la grande majorité des articles n’ont qu’un seul pays comme source d’affiliation, avec 37 publications qui en ont deux. Enfin, contrairement aux résultats de Rüland et al. (2025) où cela montait à 12, il n’y a aucune publication avec plus de 7 pays d’affiliation dans ce corpus d’articles sur la SR. 
+
+D’autre part, la provenance des affiliations à travers le temps démontre que certaines tendances se répètent entre les deux littératures. À travers le temps, l’internationalisation de la recherche en SR comme en DS est évidente. Cela se traduit notamment par une plus grande contribution de la part d’auteurs provenant de l’Asie. Curieusement, l’apport des Amériques dans la littérature sur la SR fluctue à travers les années, avec une réduction entre 2023 et 2025. Également, l’Océanie est beaucoup plus présente dans la littérature sur la SR que sur la DS, alors que l’Afrique y est presque inexistante. 
+
+Cela démontre que comparativement à la littérature sur la DS, la littérature en matière de SR possède ses propres dynamiques et ses propres acteurs clés. Comme axes de recherche futurs, il serait intéressant de pousser cette analyse et de créer une carte du réseau de collaboration afin de voir quels liens sont les plus souvent mobilisés dans la recherche sur la SR. Comment se comparent-ils à ceux pour la DS et qu’est-ce que cela signifie pour l’avenir de ce domaine ? Est-ce que certains partenariats politiques comme le réseau Five Eyes sont représentés dans le réseau de collaboration ?
+
+En conclusion, ce travail visait à ouvrir un questionnement sur l’état de ce nouveau champ d’intérêt qu’est la sécurité de la recherche. À une période de l’histoire où il y a une hausse des tensions géopolitiques à travers le monde, la recherche et l’innovation sont des industries de plus en plus utilisées par les États pour faire avancer leurs intérêts nationaux. Bien que ce travail ait initié une exploration de comment cela se répercute dans la littérature, des analyses plus poussées telles que celles effectuées dans l’article de Rüland et al. (2025) pourraient cartographier le réseau d’affiliations qui s’intéressent à ce sujet d’étude, ou encore analyser les flux de financement pour les études sur le sujet. Au cœur de ce travail, un effort important a été fait pour favoriser l’utilisation d’outils ouverts en alignement avec la philosophie du logiciel libre et un succès mitigé a été rencontré. Malgré l’emploi du logiciel LibreQDA et du langage R (dans Positron) pour l’analyse et la visualisation de données, Web of Science s’est avéré être un outil incontournable pour la création d’une base de données bibliométriques, nécessaire pour le déroulement de ce travail.
+
+## Références
+

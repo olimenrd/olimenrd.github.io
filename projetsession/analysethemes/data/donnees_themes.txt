@@ -1,0 +1,31 @@
+pays,groupe,theme,occurrences
+Canada,Soi,Attraction,15
+Canada,Soi,Compétitivité,8
+Canada,Soi,Innovation,5
+Canada,Soi,Retombées,12
+Canada,Soi,Support,5
+Canada,Soi,Ouverture / collaboration,3
+Canada,Soi,Protection,3
+Canada,Autre,Pression sur l'écosystème de recherche,1
+Canada,Autre,Détournement,1
+Canada,Autre,Risque pour la sécurité nationale,4
+États-Unis,Soi,Attraction,3
+États-Unis,Soi,Compétitivité,19
+États-Unis,Soi,Innovation,8
+États-Unis,Soi,Retombées,2
+États-Unis,Soi,Support,1
+États-Unis,Soi,Ouverture / collaboration,4
+États-Unis,Soi,Protection,2
+États-Unis,Autre,Pression sur l'écosystème de recherche,0
+États-Unis,Autre,Détournement,5
+États-Unis,Autre,Risque pour la sécurité nationale,7
+Chine,Soi,Attraction,9
+Chine,Soi,Compétitivité,12
+Chine,Soi,Innovation,11
+Chine,Soi,Retombées,6
+Chine,Soi,Support,8
+Chine,Soi,Ouverture / collaboration,0
+Chine,Soi,Protection,0
+Chine,Autre,Pression sur l'écosystème de recherche,1
+Chine,Autre,Détournement,0
+Chine,Autre,Risque pour la sécurité nationale,0
